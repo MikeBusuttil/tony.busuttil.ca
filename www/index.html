@@ -39,7 +39,7 @@
       cursor: pointer;
     }
 
-    button:focus-visible {
+    button:focus-visible, .thumb:focus-visible {
       outline: 1px solid var(--ink);
       outline-offset: 4px;
     }
@@ -85,6 +85,7 @@
     .caption {
       margin: 0;
       min-height: 1.2em;
+      text-align: center;
       font-size: 0.95rem;
       letter-spacing: 0.04em;
     }
@@ -159,7 +160,12 @@
 
     .thumb {
       display: block;
-      width: 100%;
+      min-width: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-decoration: none;
     }
 
     .thumb img {
@@ -167,34 +173,14 @@
       width: 100%;
       height: 240px;
       object-fit: contain;
-      background: transparent;
+      margin-bottom: 0.55rem;
     }
 
-    .thumb span {
-      display: block;
-      margin-top: 0.55rem;
-      color: var(--muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-align: center;
-    }
+    .thumb:hover { color: var(--ink); }
 
     .thumb.is-current img {
       outline: 1px solid var(--line);
       outline-offset: 6px;
-    }
-
-    .noscript {
-      max-width: 920px;
-      margin: 5rem auto;
-      padding: 0 1.25rem 3rem;
-    }
-
-    .noscript img {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 0 0 2.5rem;
     }
 
     @media (max-width: 700px) {
@@ -212,6 +198,12 @@
       .work { transition: none; }
     }
   </style>
+  <noscript>
+    <style>
+      .stage, .edge, .bar { display: none; }
+      .index { padding-top: 2rem; }
+    </style>
+  </noscript>
 </head>
 <body>
   <header class="bar top">
@@ -230,81 +222,72 @@
     <p class="caption" id="caption"></p>
   </footer>
 
-  <div class="index" id="index" hidden>
-    <div class="grid" id="grid"></div>
+  <div class="index" id="index">
+    <div class="grid" id="grid">
+      <a class="thumb" href="PXL_20261218_160832539.jpg" data-original="IMG_1342"><img loading="lazy" src="thumbs/PXL_20261218_160832539.webp" alt="">Fruit and Marsala</a>
+      <a class="thumb" href="PXL_20261218_152311749.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152311749.webp" alt="">Fruit Basket and Green Bottle</a>
+      <a class="thumb" href="PXL_20261218_160219246.jpg" data-original="IMG_1340"><img loading="lazy" src="thumbs/PXL_20261218_160219246.webp" alt="">Wine and Cheese</a>
+      <a class="thumb" href="IMG_1339.jpg"><img loading="lazy" src="thumbs/IMG_1339.webp" alt="">Still Life with Green Drapery</a>
+      <a class="thumb" href="PXL_20261218_162119485.jpg" data-original="IMG_1341"><img loading="lazy" src="thumbs/PXL_20261218_162119485.webp" alt="">Breakfast Tray</a>
+      <a class="thumb" href="IMG_1357.jpg"><img loading="lazy" src="thumbs/IMG_1357.webp" alt="">Jug, Bottle and Fruit</a>
+      <a class="thumb" href="IMG_1355.jpg"><img loading="lazy" src="thumbs/IMG_1355.webp" alt="">French Window</a>
+      <a class="thumb" href="PXL_20261218_152432083.jpg" data-original="IMG_1412"><img loading="lazy" src="thumbs/PXL_20261218_152432083.webp" alt="">Oranges and Blossoms</a>
+      <a class="thumb" href="PXL_20261218_163223294.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163223294.webp" alt="">Yellow Roses</a>
+      <a class="thumb" href="PXL_20261218_161312813.jpg"><img loading="lazy" src="thumbs/PXL_20261218_161312813.webp" alt="">Water Lily</a>
+      <a class="thumb" href="PXL_20261218_161819563.jpg" data-original="IMG_1333"><img loading="lazy" src="thumbs/PXL_20261218_161819563.webp" alt="">Pink Flowers at the Window</a>
+      <a class="thumb" href="PXL_20261218_162026713.jpg" data-original="IMG_1331"><img loading="lazy" src="thumbs/PXL_20261218_162026713.webp" alt="">Rose and Butterfly</a>
+      <a class="thumb" href="IMG_1367_13.jpg"><img loading="lazy" src="thumbs/IMG_1367_13.webp" alt="">Study of Roses</a>
+      <a class="thumb" href="PXL_20261218_152003655.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152003655.webp" alt="">Lovebirds</a>
+      <a class="thumb" href="PXL_20261218_152059796.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152059796.webp" alt="">Tree at Sunset</a>
+      <a class="thumb" href="PXL_20261218_161000325.jpg" data-original="IMG_1343"><img loading="lazy" src="thumbs/PXL_20261218_161000325.webp" alt="">Pine at Sunset</a>
+      <a class="thumb" href="PXL_20261218_153703507.jpg" data-original="IMG_1346"><img loading="lazy" src="thumbs/PXL_20261218_153703507.webp" alt="">Reeds at Sunset</a>
+      <a class="thumb" href="PXL_20261218_152144453.jpg" data-original="IMG_1335"><img loading="lazy" src="thumbs/PXL_20261218_152144453.webp" alt="">A Boat in the Evening Light</a>
+      <a class="thumb" href="IMG_1336.jpg"><img loading="lazy" src="thumbs/IMG_1336.webp" alt="">Geese over Still Water</a>
+      <a class="thumb" href="PXL_20261218_152236303.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152236303.webp" alt="">Beside the Herb Gray Parkway</a>
+      <a class="thumb" href="IMG_1338.jpg"><img loading="lazy" src="thumbs/IMG_1338.webp" alt="">Snow on the Riverbank</a>
+      <a class="thumb" href="PXL_20261218_162520489.jpg" data-original="IMG_1347"><img loading="lazy" src="thumbs/PXL_20261218_162520489.webp" alt="">Winter morning</a>
+      <a class="thumb" href="PXL_20261218_154043101.jpg" data-original="IMG_1350"><img loading="lazy" src="thumbs/PXL_20261218_154043101.webp" alt="">Sunset in the Snow</a>
+      <a class="thumb" href="PXL_20261218_154308479.jpg" data-original="IMG_1353"><img loading="lazy" src="thumbs/PXL_20261218_154308479.webp" alt="">Alberta</a>
+      <a class="thumb" href="PXL_20261218_154429892.jpg" data-original="IMG_1352"><img loading="lazy" src="thumbs/PXL_20261218_154429892.webp" alt="">Boats on a Mountain Lake</a>
+      <a class="thumb" href="PXL_20261218_154556476.jpg" data-original="IMG_1361"><img loading="lazy" src="thumbs/PXL_20261218_154556476.webp" alt="">Road above the Lake</a>
+      <a class="thumb" href="IMG_1363.jpg"><img loading="lazy" src="thumbs/IMG_1363.webp" alt="">Mountain Stream</a>
+      <a class="thumb" href="PXL_20261218_164126689.jpg"><img loading="lazy" src="thumbs/PXL_20261218_164126689.webp" alt="">Reflections at Dawn</a>
+      <a class="thumb" href="IMG_1365.jpg"><img loading="lazy" src="thumbs/IMG_1365.webp" alt="">The Falls</a>
+      <a class="thumb" href="PXL_20261218_151834271.jpg"><img loading="lazy" src="thumbs/PXL_20261218_151834271.webp" alt="">At the Waterfall in Michigan</a>
+      <a class="thumb" href="PXL_20261218_163103901.jpg" data-original="IMG_1410"><img loading="lazy" src="thumbs/PXL_20261218_163103901.webp" alt="">Sparrow Lake</a>
+      <a class="thumb" href="IMG_1370.jpg"><img loading="lazy" src="thumbs/IMG_1370.webp" alt="">Fishing at Night</a>
+      <a class="thumb" href="PXL_20261218_163640608.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163640608.webp" alt="">Crescent Moon</a>
+      <a class="thumb" href="IMG_1367_14.jpg"><img loading="lazy" src="thumbs/IMG_1367_14.webp" alt="">Through the Trees</a>
+      <a class="thumb" href="PXL_20261218_163426636.jpg" data-original="IMG_1373"><img loading="lazy" src="thumbs/PXL_20261218_163426636.webp" alt="">Honeymoon Beach</a>
+      <a class="thumb" href="PXL_20261218_163821697.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163821697.webp" alt="">Cliffs and Green Water</a>
+      <a class="thumb" href="IMG_1358.jpg"><img loading="lazy" src="thumbs/IMG_1358.webp" alt="">Storm over the Sea</a>
+      <a class="thumb" href="IMG_1362.jpg"><img loading="lazy" src="thumbs/IMG_1362.webp" alt="">Lighthouse in the Surf</a>
+      <a class="thumb" href="PXL_20261218_163947203.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163947203.webp" alt="">Harbour Houses</a>
+      <a class="thumb" href="IMG_1368.jpg"><img loading="lazy" src="thumbs/IMG_1368.webp" alt="">Hilltop at Sunset</a>
+      <a class="thumb" href="IMG_1261.jpg"><img loading="lazy" src="thumbs/IMG_1261.webp" alt="">Red Skyline</a>
+      <a class="thumb" href="PXL_20261218_162827066.jpg"><img loading="lazy" src="thumbs/PXL_20261218_162827066.webp" alt="">Mdina</a>
+      <a class="thumb" href="PXL_20261218_162935056.jpg"><img loading="lazy" src="thumbs/PXL_20261218_162935056.webp" alt="">Holland, Michigan</a>
+      <a class="thumb" href="PXL_20261218_162704298.jpg"><img loading="lazy" src="thumbs/PXL_20261218_162704298.webp" alt="">The Nanna</a>
+      <a class="thumb" href="PXL_20261218_153225713_04.jpg"><img loading="lazy" src="thumbs/PXL_20261218_153225713_04.webp" alt="">Two Swans (mural detail)</a>
+      <a class="thumb" href="PXL_20261218_153225713_19.jpg"><img loading="lazy" src="thumbs/PXL_20261218_153225713_19.webp" alt="">Three Swans</a>
+      <a class="thumb" href="IMG_1169.jpg"><img loading="lazy" src="thumbs/IMG_1169.webp" alt="">The Impending Storm</a>
+      <a class="thumb" href="IMG_1367_11.jpg"><img loading="lazy" src="thumbs/IMG_1367_11.webp" alt="">Sailing at Dusk</a>
+      <a class="thumb" href="PXL_20261218_160003973.jpg" data-original="IMG_1369"><img loading="lazy" src="thumbs/PXL_20261218_160003973.webp" alt="">Sailing Ship at Sunset</a>
+      <a class="thumb" href="PXL_20261218_155400544.jpg" data-original="IMG_1367"><img loading="lazy" src="thumbs/PXL_20261218_155400544.webp" alt="">Two Masts</a>
+      <a class="thumb" href="PXL_20261218_155456050.jpg"><img loading="lazy" src="thumbs/PXL_20261218_155456050.webp" alt="">Alongside the Pier</a>
+      <a class="thumb" href="PXL_20261218_155550598.jpg"><img loading="lazy" src="thumbs/PXL_20261218_155550598.webp" alt="">Under Full Sail</a>
+      <a class="thumb" href="PXL_20261218_155647487.jpg"><img loading="lazy" src="thumbs/PXL_20261218_155647487.webp" alt="">Rigging, Bow On</a>
+      <a class="thumb" href="IMG_1367_10.jpg"><img loading="lazy" src="thumbs/IMG_1367_10.webp" alt="">Tall Ship in a Swell</a>
+      <a class="thumb" href="IMG_1367_12.jpg"><img loading="lazy" src="thumbs/IMG_1367_12.webp" alt="">Over the Stern</a>
+      <a class="thumb" href="IMG_1367_01.jpg"><img loading="lazy" src="thumbs/IMG_1367_01.webp" alt="">Figure in Profile</a>
+      <a class="thumb" href="IMG_1367_03.jpg"><img loading="lazy" src="thumbs/IMG_1367_03.webp" alt="">Figure with a Jug</a>
+      <a class="thumb" href="IMG_1367_05.jpg"><img loading="lazy" src="thumbs/IMG_1367_05.webp" alt="">Figure with an Open Book</a>
+      <a class="thumb" href="IMG_1367_07.jpg"><img loading="lazy" src="thumbs/IMG_1367_07.webp" alt="">Standing Figure</a>
+      <a class="thumb" href="IMG_1367_09.jpg"><img loading="lazy" src="thumbs/IMG_1367_09.webp" alt="">Seated Figure</a>
+    </div>
   </div>
 
-  <noscript>
-    <div class="noscript">
-      <img src="IMG_1342.jpg" alt="">
-      <img src="IMG_1346.jpg" alt="">
-      <img src="IMG_1341.jpg" alt="">
-      <img src="IMG_1343.jpg" alt="">
-      <img src="IMG_1340.jpg" alt="">
-      <img src="IMG_1339.jpg" alt="">
-      <img src="IMG_1338.jpg" alt="">
-      <img src="IMG_1336.jpg" alt="">
-      <img src="IMG_1335.jpg" alt="">
-      <img src="IMG_1333.jpg" alt="">
-      <img src="IMG_1331.jpg" alt="">
-      <img src="IMG_1261.jpg" alt="">
-      <img src="IMG_1169.jpg" alt="The Impending Storm">
-      <img src="IMG_1347.jpg" alt="Winter morning">
-      <img src="IMG_1350.jpg" alt="">
-      <img src="IMG_1352.jpg" alt="">
-      <img src="IMG_1353.jpg" alt="Alberta">
-      <img src="IMG_1357.jpg" alt="">
-      <img src="IMG_1358.jpg" alt="">
-      <img src="IMG_1361.jpg" alt="">
-      <img src="IMG_1362.jpg" alt="">
-      <img src="IMG_1363.jpg" alt="">
-      <img src="IMG_1365.jpg" alt="">
-      <img src="IMG_1373.jpg" alt="">
-      <img src="IMG_1410.jpg" alt="">
-      <img src="IMG_1412.jpg" alt="">
-      <img src="IMG_1367.jpg" alt="">
-      <img src="IMG_1368.jpg" alt="">
-      <img src="IMG_1369.jpg" alt="">
-      <img src="IMG_1370.jpg" alt="">
-      <img src="IMG_1355.jpg" alt="French Window">
-    </div>
-  </noscript>
-
   <script>
-    const works = [
-      { file: "IMG_1342.jpg", title: "" },
-      { file: "IMG_1346.jpg", title: "" },
-      { file: "IMG_1341.jpg", title: "" },
-      { file: "IMG_1343.jpg", title: "" },
-      { file: "IMG_1340.jpg", title: "" },
-      { file: "IMG_1339.jpg", title: "" },
-      { file: "IMG_1338.jpg", title: "" },
-      { file: "IMG_1336.jpg", title: "" },
-      { file: "IMG_1335.jpg", title: "" },
-      { file: "IMG_1333.jpg", title: "" },
-      { file: "IMG_1331.jpg", title: "" },
-      { file: "IMG_1261.jpg", title: "" },
-      { file: "IMG_1169.jpg", title: "The Impending Storm" },
-      { file: "IMG_1347.jpg", title: "Winter morning" },
-      { file: "IMG_1350.jpg", title: "" },
-      { file: "IMG_1352.jpg", title: "" },
-      { file: "IMG_1353.jpg", title: "Alberta" },
-      { file: "IMG_1357.jpg", title: "" },
-      { file: "IMG_1358.jpg", title: "" },
-      { file: "IMG_1361.jpg", title: "" },
-      { file: "IMG_1362.jpg", title: "" },
-      { file: "IMG_1363.jpg", title: "" },
-      { file: "IMG_1365.jpg", title: "" },
-      { file: "IMG_1373.jpg", title: "" },
-      { file: "IMG_1410.jpg", title: "" },
-      { file: "IMG_1412.jpg", title: "" },
-      { file: "IMG_1367.jpg", title: "" },
-      { file: "IMG_1368.jpg", title: "" },
-      { file: "IMG_1369.jpg", title: "" },
-      { file: "IMG_1370.jpg", title: "" },
-      { file: "IMG_1355.jpg", title: "French Window" }
-    ];
-
     const workEl = document.getElementById("work");
     const captionEl = document.getElementById("caption");
     const indexEl = document.getElementById("index");
@@ -314,23 +297,19 @@
     let token = 0;
     let touchX = null;
 
-    works.forEach(function (work, i) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "thumb";
-      button.dataset.index = String(i);
-      const img = document.createElement("img");
-      img.alt = work.title || "Work " + (i + 1);
-      img.dataset.src = work.file;
-      const label = document.createElement("span");
-      label.textContent = work.title || String(i + 1);
-      button.appendChild(img);
-      button.appendChild(label);
-      button.addEventListener("click", function () {
+    indexEl.hidden = true;
+    const works = Array.from(gridEl.children, function (link, i) {
+      link.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
         show(i, true);
         closeIndex();
       });
-      gridEl.appendChild(button);
+      return {
+        file: link.getAttribute("href"),
+        title: link.textContent.trim(),
+        original: link.dataset.original
+      };
     });
 
     function idOf(i) {
@@ -338,17 +317,16 @@
     }
 
     function indexFromHash() {
-      const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+      const hash = location.hash.slice(1);
       if (!hash) return -1;
       return works.findIndex(function (work, i) {
-        return idOf(i) === hash;
+        return idOf(i) === hash || work.original === hash;
       });
     }
 
     function paint(i) {
       const work = works[i];
-      const label = work.title || "Work " + (i + 1) + " of " + works.length;
-      workEl.alt = label;
+      workEl.alt = work.title;
       captionEl.textContent = work.title;
       const thumbs = gridEl.children;
       for (let n = 0; n < thumbs.length; n++) {
@@ -384,10 +362,6 @@
     }
 
     function openIndex() {
-      const thumbs = gridEl.querySelectorAll("img");
-      thumbs.forEach(function (img) {
-        if (!img.getAttribute("src")) img.src = img.dataset.src;
-      });
       indexEl.hidden = false;
       toggleEl.textContent = "Close";
       toggleEl.setAttribute("aria-expanded", "true");
