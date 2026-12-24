@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tony Busuttil</title>
+  <meta name="description" content="Paintings by Tony Busuttil.">
+  <style>
+    :root {
+      --bg: #090909;
+      --ink: #f4f0e8;
+      --muted: #9c978e;
+      --line: rgba(244, 240, 232, 0.22);
+      --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .bar {
+      position: fixed;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.35rem 1.6rem;
+      pointer-events: none;
+    }
+
+    .bar.top {
+      top: 0;
+      z-index: 9;
+      background: var(--bg);
+    }
+    .bar.bottom { bottom: 0; justify-content: center; gap: 1.25rem; }
+
+    .bar button, .bar p { pointer-events: auto; }
+
+    .wordmark, .index-toggle {
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .wordmark { padding: 0.4rem 0; }
+
+    .index-toggle {
+      letter-spacing: 0.28em;
+      color: var(--muted);
+    }
+
+    .index-toggle:hover, .wordmark:hover { color: var(--ink); }
+
+    .caption {
+      margin: 0;
+      min-height: 1.2em;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    .caption:empty { display: none; }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      padding: 4.6rem 5.2rem 4.4rem;
+    }
+
+    .work {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .work.is-in { opacity: 1; }
+
+    .edge {
+      position: fixed;
+      z-index: 4;
+      top: 0;
+      bottom: 0;
+      width: max(56px, 11vw);
+    }
+
+    .edge.prev { left: 0; }
+    .edge.next { right: 0; }
+
+    .edge::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      border-top: 1px solid var(--ink);
+      border-right: 1px solid var(--ink);
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
+    }
+
+    .edge.prev::before { left: 1.35rem; transform: translateY(-50%) rotate(-135deg); }
+    .edge.next::before { right: 1.35rem; transform: translateY(-50%) rotate(45deg); }
+    .edge:hover::before, .edge:focus-visible::before { opacity: 1; }
+
+    .index {
+      position: fixed;
+      z-index: 8;
+      inset: 0;
+      overflow: auto;
+      background: var(--bg);
+      padding: 5.2rem 1.5rem 3rem;
+    }
+
+    .index[hidden] { display: none; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.6rem 1.1rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .thumb {
+      display: block;
+      width: 100%;
+    }
+
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: contain;
+      background: transparent;
+    }
+
+    .thumb span {
+      display: block;
+      margin-top: 0.55rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    .thumb.is-current img {
+      outline: 1px solid var(--line);
+      outline-offset: 6px;
+    }
+
+    .noscript {
+      max-width: 920px;
+      margin: 5rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .noscript img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 0 2.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .wordmark, .index-toggle { letter-spacing: 0.18em; font-size: 0.68rem; }
+      .stage { padding: 4.2rem 0.6rem 4rem; }
+      .edge { width: 46px; }
+      .edge.prev::before { left: 0.7rem; }
+      .edge.next::before { right: 0.7rem; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 1rem 0.6rem; }
+      .thumb img { height: 150px; }
+      .bar { padding: 1.05rem 0.9rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar top">
+    <button class="wordmark" type="button" id="open-index">Tony Busuttil</button>
+    <button class="index-toggle" type="button" id="index-toggle" aria-expanded="false">Index</button>
+  </header>
+
+  <button class="edge prev" type="button" id="prev" aria-label="Previous work"></button>
+  <button class="edge next" type="button" id="next" aria-label="Next work"></button>
+
+  <main class="stage">
+    <img class="work" id="work" alt="">
+  </main>
+
+  <footer class="bar bottom">
+    <p class="caption" id="caption"></p>
+  </footer>
+
+  <div class="index" id="index" hidden>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <noscript>
+    <div class="noscript">
+      <img src="IMG_1342.jpg" alt="">
+      <img src="IMG_1346.jpg" alt="">
+      <img src="IMG_1341.jpg" alt="">
+      <img src="IMG_1343.jpg" alt="">
+      <img src="IMG_1340.jpg" alt="">
+      <img src="IMG_1339.jpg" alt="">
+      <img src="IMG_1338.jpg" alt="">
+      <img src="IMG_1336.jpg" alt="">
+      <img src="IMG_1335.jpg" alt="">
+      <img src="IMG_1333.jpg" alt="">
+      <img src="IMG_1331.jpg" alt="">
+      <img src="IMG_1261.jpg" alt="">
+      <img src="IMG_1169.jpg" alt="The Impending Storm">
+      <img src="IMG_1347.jpg" alt="Winter morning">
+      <img src="IMG_1350.jpg" alt="">
+      <img src="IMG_1352.jpg" alt="">
+      <img src="IMG_1353.jpg" alt="Alberta">
+      <img src="IMG_1357.jpg" alt="">
+      <img src="IMG_1358.jpg" alt="">
+      <img src="IMG_1361.jpg" alt="">
+      <img src="IMG_1362.jpg" alt="">
+      <img src="IMG_1363.jpg" alt="">
+      <img src="IMG_1365.jpg" alt="">
+      <img src="IMG_1373.jpg" alt="">
+      <img src="IMG_1410.jpg" alt="">
+      <img src="IMG_1412.jpg" alt="">
+      <img src="IMG_1367.jpg" alt="">
+      <img src="IMG_1368.jpg" alt="">
+      <img src="IMG_1369.jpg" alt="">
+      <img src="IMG_1370.jpg" alt="">
+      <img src="IMG_1355.jpg" alt="French Window">
+    </div>
+  </noscript>
+
+  <script>
+    const works = [
+      { file: "IMG_1342.jpg", title: "" },
+      { file: "IMG_1346.jpg", title: "" },
+      { file: "IMG_1341.jpg", title: "" },
+      { file: "IMG_1343.jpg", title: "" },
+      { file: "IMG_1340.jpg", title: "" },
+      { file: "IMG_1339.jpg", title: "" },
+      { file: "IMG_1338.jpg", title: "" },
+      { file: "IMG_1336.jpg", title: "" },
+      { file: "IMG_1335.jpg", title: "" },
+      { file: "IMG_1333.jpg", title: "" },
+      { file: "IMG_1331.jpg", title: "" },
+      { file: "IMG_1261.jpg", title: "" },
+      { file: "IMG_1169.jpg", title: "The Impending Storm" },
+      { file: "IMG_1347.jpg", title: "Winter morning" },
+      { file: "IMG_1350.jpg", title: "" },
+      { file: "IMG_1352.jpg", title: "" },
+      { file: "IMG_1353.jpg", title: "Alberta" },
+      { file: "IMG_1357.jpg", title: "" },
+      { file: "IMG_1358.jpg", title: "" },
+      { file: "IMG_1361.jpg", title: "" },
+      { file: "IMG_1362.jpg", title: "" },
+      { file: "IMG_1363.jpg", title: "" },
+      { file: "IMG_1365.jpg", title: "" },
+      { file: "IMG_1373.jpg", title: "" },
+      { file: "IMG_1410.jpg", title: "" },
+      { file: "IMG_1412.jpg", title: "" },
+      { file: "IMG_1367.jpg", title: "" },
+      { file: "IMG_1368.jpg", title: "" },
+      { file: "IMG_1369.jpg", title: "" },
+      { file: "IMG_1370.jpg", title: "" },
+      { file: "IMG_1355.jpg", title: "French Window" }
+    ];
+
+    const workEl = document.getElementById("work");
+    const captionEl = document.getElementById("caption");
+    const indexEl = document.getElementById("index");
+    const gridEl = document.getElementById("grid");
+    const toggleEl = document.getElementById("index-toggle");
+    let current = 0;
+    let token = 0;
+    let touchX = null;
+
+    works.forEach(function (work, i) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "thumb";
+      button.dataset.index = String(i);
+      const img = document.createElement("img");
+      img.alt = work.title || "Work " + (i + 1);
+      img.dataset.src = work.file;
+      const label = document.createElement("span");
+      label.textContent = work.title || String(i + 1);
+      button.appendChild(img);
+      button.appendChild(label);
+      button.addEventListener("click", function () {
+        show(i, true);
+        closeIndex();
+      });
+      gridEl.appendChild(button);
+    });
+
+    function idOf(i) {
+      return works[i].file.replace(/\.jpg$/i, "");
+    }
+
+    function indexFromHash() {
+      const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+      if (!hash) return -1;
+      return works.findIndex(function (work, i) {
+        return idOf(i) === hash;
+      });
+    }
+
+    function paint(i) {
+      const work = works[i];
+      const label = work.title || "Work " + (i + 1) + " of " + works.length;
+      workEl.alt = label;
+      captionEl.textContent = work.title;
+      const thumbs = gridEl.children;
+      for (let n = 0; n < thumbs.length; n++) {
+        thumbs[n].classList.toggle("is-current", n === i);
+      }
+    }
+
+    function show(i, push) {
+      current = (i + works.length) % works.length;
+      paint(current);
+      const url = "#" + idOf(current);
+      if (push) history.pushState({ i: current }, "", url);
+      else history.replaceState({ i: current }, "", url);
+      const ticket = ++token;
+      const next = new Image();
+      next.onload = function () {
+        if (ticket !== token) return;
+        workEl.src = next.src;
+        workEl.classList.add("is-in");
+      };
+      next.onerror = function () {
+        if (ticket !== token) return;
+        workEl.classList.add("is-in");
+      };
+      workEl.classList.remove("is-in");
+      next.src = works[current].file;
+      const ahead = works[(current + 1) % works.length].file;
+      const behind = works[(current - 1 + works.length) % works.length].file;
+      const preload = new Image();
+      preload.src = ahead;
+      const preloadBack = new Image();
+      preloadBack.src = behind;
+    }
+
+    function openIndex() {
+      const thumbs = gridEl.querySelectorAll("img");
+      thumbs.forEach(function (img) {
+        if (!img.getAttribute("src")) img.src = img.dataset.src;
+      });
+      indexEl.hidden = false;
+      toggleEl.textContent = "Close";
+      toggleEl.setAttribute("aria-expanded", "true");
+      const currentThumb = gridEl.children[current];
+      if (currentThumb) currentThumb.scrollIntoView({ block: "center" });
+    }
+
+    function closeIndex() {
+      indexEl.hidden = true;
+      toggleEl.textContent = "Index";
+      toggleEl.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleIndex() {
+      if (indexEl.hidden) openIndex();
+      else closeIndex();
+    }
+
+    document.getElementById("open-index").addEventListener("click", toggleIndex);
+    toggleEl.addEventListener("click", toggleIndex);
+    document.getElementById("prev").addEventListener("click", function () { show(current - 1, true); });
+    document.getElementById("next").addEventListener("click", function () { show(current + 1, true); });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") show(current + 1, true);
+      else if (event.key === "ArrowLeft") show(current - 1, true);
+      else if (event.key === "Escape") closeIndex();
+      else if (event.key === "i" || event.key === "I") toggleIndex();
+    });
+
+    window.addEventListener("popstate", function () {
+      const fromHash = indexFromHash();
+      if (fromHash >= 0) show(fromHash, false);
+    });
+
+    document.addEventListener("touchstart", function (event) {
+      if (!indexEl.hidden) return;
+      touchX = event.changedTouches[0].clientX;
+    }, { passive: true });
+
+    document.addEventListener("touchend", function (event) {
+      if (touchX === null || !indexEl.hidden) {
+        touchX = null;
+        return;
+      }
+      const dx = event.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) < 40) return;
+      show(current + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
+
+    const fromHash = indexFromHash();
+    const start = fromHash >= 0 ? fromHash : Math.floor(Math.random() * works.length);
+    show(start, false);
+  </script>
+</body>
+</html>
