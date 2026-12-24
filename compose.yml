@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: tbag
+    volumes:
+      - ./www:/usr/share/nginx/html:ro
+    restart: always
+    environment:
+      TZ: America/Toronto
+      VIRTUAL_HOST: tony.busuttil.ca
+      LETSENCRYPT_HOST: tony.busuttil.ca
+      LETSENCRYPT_EMAIL: sysadmin@techiteasy.ca
+    network_mode: bridge

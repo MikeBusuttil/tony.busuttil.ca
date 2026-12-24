@@ -14,3 +14,12 @@ I changed title to description in csv.  Do so in metadata as well.  Those are go
 use proper art-world phrasing for medium (see examples)
 under each piece, instead of the description it should say ie. "pencil on paper {emdash} 2022".  And when we're not sure of the year add "c. " in front of the year.  Being not sure of year should be recorded in csv, ideally in created field - same goes for metadata.
 when visiting the site, first download the image of the painting you're looking at, then proceed to download all images so that when you get to that piece you don't have to wait for it to load.
+
+The titlebar for each artwork's page should be "Tony Busuttil c. 2020 — acrylic on canvas" (or whatever medium).  The index shout just be "Tony Busuttil"
+the pieces should be ordered reverse-chronologically
+deemphasize the subtitle on each page - even less contrast than "INDEX"
+When I open the csv in excel on windows the csv notes quotes look all weird, fix that
+tony.busuttil.ca#index should be the index page's address
+
+bio with photo underneath the site title on the index page (without disrupting the current layout):
+Anthony Busuttil was born in Rabat, Malta in 1951. After growing up in the Mediterranean, he immigrated to Canada where he married his muse, Cathie. He enjoys being outdoors, especially swimming in warm waters, playing with his grandchildren, and staying active. Tony's paintings have been featured in Windsor art galleries as well as in many relatives' homes and local businesses. Thank you for visiting his site. Please contact art@busuttil.ca with any inquiries.
