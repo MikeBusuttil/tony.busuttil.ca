@@ -104,13 +104,13 @@
       height: 100%;
       object-fit: contain;
       object-position: center;
-      opacity: 0;
-      transition: opacity 0.45s ease;
       user-select: none;
       -webkit-user-drag: none;
     }
 
-    .work.is-in { opacity: 1; }
+    .work:not(.is-in) { opacity: 0; }
+    .work.is-in { animation: reveal 0.45s ease; }
+    @keyframes reveal { from { opacity: 0; } }
 
     .edge {
       position: fixed;
@@ -195,13 +195,13 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .work { transition: none; }
+      .work.is-in { animation: none; }
     }
   </style>
   <noscript>
     <style>
       .stage, .edge, .bar { display: none; }
-      .index { padding-top: 2rem; }
+      .index[hidden] { display: block; padding-top: 2rem; }
     </style>
   </noscript>
 </head>
@@ -214,90 +214,88 @@
   <button class="edge prev" type="button" id="prev" aria-label="Previous work"></button>
   <button class="edge next" type="button" id="next" aria-label="Next work"></button>
 
-  <main class="stage">
-    <img class="work" id="work" alt="">
-  </main>
+  <main class="stage"></main>
 
   <footer class="bar bottom">
     <p class="caption" id="caption"></p>
   </footer>
 
-  <div class="index" id="index">
+  <div class="index" id="index" hidden>
     <div class="grid" id="grid">
-      <a class="thumb" href="PXL_20261218_160832539.jpg" data-original="IMG_1342"><img loading="lazy" src="thumbs/PXL_20261218_160832539.webp" alt="">Fruit and Marsala</a>
-      <a class="thumb" href="PXL_20261218_152311749.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152311749.webp" alt="">Fruit Basket and Green Bottle</a>
-      <a class="thumb" href="PXL_20261218_160219246.jpg" data-original="IMG_1340"><img loading="lazy" src="thumbs/PXL_20261218_160219246.webp" alt="">Wine and Cheese</a>
-      <a class="thumb" href="IMG_1339.jpg"><img loading="lazy" src="thumbs/IMG_1339.webp" alt="">Still Life with Green Drapery</a>
-      <a class="thumb" href="PXL_20261218_162119485.jpg" data-original="IMG_1341"><img loading="lazy" src="thumbs/PXL_20261218_162119485.webp" alt="">Breakfast Tray</a>
-      <a class="thumb" href="IMG_1357.jpg"><img loading="lazy" src="thumbs/IMG_1357.webp" alt="">Jug, Bottle and Fruit</a>
-      <a class="thumb" href="IMG_1355.jpg"><img loading="lazy" src="thumbs/IMG_1355.webp" alt="">French Window</a>
-      <a class="thumb" href="PXL_20261218_152432083.jpg" data-original="IMG_1412"><img loading="lazy" src="thumbs/PXL_20261218_152432083.webp" alt="">Oranges and Blossoms</a>
-      <a class="thumb" href="PXL_20261218_163223294.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163223294.webp" alt="">Yellow Roses</a>
-      <a class="thumb" href="PXL_20261218_161312813.jpg"><img loading="lazy" src="thumbs/PXL_20261218_161312813.webp" alt="">Water Lily</a>
-      <a class="thumb" href="PXL_20261218_161819563.jpg" data-original="IMG_1333"><img loading="lazy" src="thumbs/PXL_20261218_161819563.webp" alt="">Pink Flowers at the Window</a>
-      <a class="thumb" href="PXL_20261218_162026713.jpg" data-original="IMG_1331"><img loading="lazy" src="thumbs/PXL_20261218_162026713.webp" alt="">Rose and Butterfly</a>
-      <a class="thumb" href="IMG_1367_13.jpg"><img loading="lazy" src="thumbs/IMG_1367_13.webp" alt="">Study of Roses</a>
-      <a class="thumb" href="PXL_20261218_152003655.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152003655.webp" alt="">Lovebirds</a>
-      <a class="thumb" href="PXL_20261218_152059796.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152059796.webp" alt="">Tree at Sunset</a>
-      <a class="thumb" href="PXL_20261218_161000325.jpg" data-original="IMG_1343"><img loading="lazy" src="thumbs/PXL_20261218_161000325.webp" alt="">Pine at Sunset</a>
-      <a class="thumb" href="PXL_20261218_153703507.jpg" data-original="IMG_1346"><img loading="lazy" src="thumbs/PXL_20261218_153703507.webp" alt="">Reeds at Sunset</a>
-      <a class="thumb" href="PXL_20261218_152144453.jpg" data-original="IMG_1335"><img loading="lazy" src="thumbs/PXL_20261218_152144453.webp" alt="">A Boat in the Evening Light</a>
-      <a class="thumb" href="IMG_1336.jpg"><img loading="lazy" src="thumbs/IMG_1336.webp" alt="">Geese over Still Water</a>
-      <a class="thumb" href="PXL_20261218_152236303.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152236303.webp" alt="">Beside the Herb Gray Parkway</a>
-      <a class="thumb" href="IMG_1338.jpg"><img loading="lazy" src="thumbs/IMG_1338.webp" alt="">Snow on the Riverbank</a>
-      <a class="thumb" href="PXL_20261218_162520489.jpg" data-original="IMG_1347"><img loading="lazy" src="thumbs/PXL_20261218_162520489.webp" alt="">Winter morning</a>
-      <a class="thumb" href="PXL_20261218_154043101.jpg" data-original="IMG_1350"><img loading="lazy" src="thumbs/PXL_20261218_154043101.webp" alt="">Sunset in the Snow</a>
-      <a class="thumb" href="PXL_20261218_154308479.jpg" data-original="IMG_1353"><img loading="lazy" src="thumbs/PXL_20261218_154308479.webp" alt="">Alberta</a>
-      <a class="thumb" href="PXL_20261218_154429892.jpg" data-original="IMG_1352"><img loading="lazy" src="thumbs/PXL_20261218_154429892.webp" alt="">Boats on a Mountain Lake</a>
-      <a class="thumb" href="PXL_20261218_154556476.jpg" data-original="IMG_1361"><img loading="lazy" src="thumbs/PXL_20261218_154556476.webp" alt="">Road above the Lake</a>
-      <a class="thumb" href="IMG_1363.jpg"><img loading="lazy" src="thumbs/IMG_1363.webp" alt="">Mountain Stream</a>
-      <a class="thumb" href="PXL_20261218_164126689.jpg"><img loading="lazy" src="thumbs/PXL_20261218_164126689.webp" alt="">Reflections at Dawn</a>
-      <a class="thumb" href="IMG_1365.jpg"><img loading="lazy" src="thumbs/IMG_1365.webp" alt="">The Falls</a>
-      <a class="thumb" href="PXL_20261218_151834271.jpg"><img loading="lazy" src="thumbs/PXL_20261218_151834271.webp" alt="">At the Waterfall in Michigan</a>
-      <a class="thumb" href="PXL_20261218_163103901.jpg" data-original="IMG_1410"><img loading="lazy" src="thumbs/PXL_20261218_163103901.webp" alt="">Sparrow Lake</a>
-      <a class="thumb" href="IMG_1370.jpg"><img loading="lazy" src="thumbs/IMG_1370.webp" alt="">Fishing at Night</a>
-      <a class="thumb" href="PXL_20261218_163640608.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163640608.webp" alt="">Crescent Moon</a>
-      <a class="thumb" href="IMG_1367_14.jpg"><img loading="lazy" src="thumbs/IMG_1367_14.webp" alt="">Through the Trees</a>
-      <a class="thumb" href="PXL_20261218_163426636.jpg" data-original="IMG_1373"><img loading="lazy" src="thumbs/PXL_20261218_163426636.webp" alt="">Honeymoon Beach</a>
-      <a class="thumb" href="PXL_20261218_163821697.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163821697.webp" alt="">Cliffs and Green Water</a>
-      <a class="thumb" href="IMG_1358.jpg"><img loading="lazy" src="thumbs/IMG_1358.webp" alt="">Storm over the Sea</a>
-      <a class="thumb" href="IMG_1362.jpg"><img loading="lazy" src="thumbs/IMG_1362.webp" alt="">Lighthouse in the Surf</a>
-      <a class="thumb" href="PXL_20261218_163947203.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163947203.webp" alt="">Harbour Houses</a>
-      <a class="thumb" href="IMG_1368.jpg"><img loading="lazy" src="thumbs/IMG_1368.webp" alt="">Hilltop at Sunset</a>
-      <a class="thumb" href="IMG_1261.jpg"><img loading="lazy" src="thumbs/IMG_1261.webp" alt="">Red Skyline</a>
-      <a class="thumb" href="PXL_20261218_162827066.jpg"><img loading="lazy" src="thumbs/PXL_20261218_162827066.webp" alt="">Mdina</a>
-      <a class="thumb" href="PXL_20261218_162935056.jpg"><img loading="lazy" src="thumbs/PXL_20261218_162935056.webp" alt="">Holland, Michigan</a>
-      <a class="thumb" href="PXL_20261218_162704298.jpg"><img loading="lazy" src="thumbs/PXL_20261218_162704298.webp" alt="">The Nanna</a>
-      <a class="thumb" href="PXL_20261218_153225713_04.jpg"><img loading="lazy" src="thumbs/PXL_20261218_153225713_04.webp" alt="">Two Swans (mural detail)</a>
-      <a class="thumb" href="PXL_20261218_153225713_19.jpg"><img loading="lazy" src="thumbs/PXL_20261218_153225713_19.webp" alt="">Three Swans</a>
-      <a class="thumb" href="IMG_1169.jpg"><img loading="lazy" src="thumbs/IMG_1169.webp" alt="">The Impending Storm</a>
-      <a class="thumb" href="IMG_1367_11.jpg"><img loading="lazy" src="thumbs/IMG_1367_11.webp" alt="">Sailing at Dusk</a>
-      <a class="thumb" href="PXL_20261218_160003973.jpg" data-original="IMG_1369"><img loading="lazy" src="thumbs/PXL_20261218_160003973.webp" alt="">Sailing Ship at Sunset</a>
-      <a class="thumb" href="PXL_20261218_155400544.jpg" data-original="IMG_1367"><img loading="lazy" src="thumbs/PXL_20261218_155400544.webp" alt="">Two Masts</a>
-      <a class="thumb" href="PXL_20261218_155456050.jpg"><img loading="lazy" src="thumbs/PXL_20261218_155456050.webp" alt="">Alongside the Pier</a>
-      <a class="thumb" href="PXL_20261218_155550598.jpg"><img loading="lazy" src="thumbs/PXL_20261218_155550598.webp" alt="">Under Full Sail</a>
-      <a class="thumb" href="PXL_20261218_155647487.jpg"><img loading="lazy" src="thumbs/PXL_20261218_155647487.webp" alt="">Rigging, Bow On</a>
-      <a class="thumb" href="IMG_1367_10.jpg"><img loading="lazy" src="thumbs/IMG_1367_10.webp" alt="">Tall Ship in a Swell</a>
-      <a class="thumb" href="IMG_1367_12.jpg"><img loading="lazy" src="thumbs/IMG_1367_12.webp" alt="">Over the Stern</a>
-      <a class="thumb" href="IMG_1367_01.jpg"><img loading="lazy" src="thumbs/IMG_1367_01.webp" alt="">Figure in Profile</a>
-      <a class="thumb" href="IMG_1367_03.jpg"><img loading="lazy" src="thumbs/IMG_1367_03.webp" alt="">Figure with a Jug</a>
-      <a class="thumb" href="IMG_1367_05.jpg"><img loading="lazy" src="thumbs/IMG_1367_05.webp" alt="">Figure with an Open Book</a>
-      <a class="thumb" href="IMG_1367_07.jpg"><img loading="lazy" src="thumbs/IMG_1367_07.webp" alt="">Standing Figure</a>
-      <a class="thumb" href="IMG_1367_09.jpg"><img loading="lazy" src="thumbs/IMG_1367_09.webp" alt="">Seated Figure</a>
+      <a class="thumb" href="PXL_20261218_160832539.jpg" data-original="IMG_1342"><img loading="lazy" src="thumbs/PXL_20261218_160832539.webp" alt="Fruit and Marsala">acrylic on canvas — 1981</a>
+      <a class="thumb" href="PXL_20261218_152311749.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152311749.webp" alt="Fruit Basket and Green Bottle">acrylic on canvas — c. 2020</a>
+      <a class="thumb" href="PXL_20261218_160219246.jpg" data-original="IMG_1340"><img loading="lazy" src="thumbs/PXL_20261218_160219246.webp" alt="Wine and Cheese">acrylic on canvas — c. 1978</a>
+      <a class="thumb" href="IMG_1339.jpg"><img loading="lazy" src="thumbs/IMG_1339.webp" alt="Still Life with Green Drapery">acrylic on canvas — c. 1982</a>
+      <a class="thumb" href="PXL_20261218_162119485.jpg" data-original="IMG_1341"><img loading="lazy" src="thumbs/PXL_20261218_162119485.webp" alt="Breakfast Tray">pencil on paper — c. 1978</a>
+      <a class="thumb" href="IMG_1357.jpg"><img loading="lazy" src="thumbs/IMG_1357.webp" alt="Jug, Bottle and Fruit">pencil on paper — c. 1978</a>
+      <a class="thumb" href="IMG_1355.jpg"><img loading="lazy" src="thumbs/IMG_1355.webp" alt="French Window">acrylic on paper — c. 1982</a>
+      <a class="thumb" href="PXL_20261218_152432083.jpg" data-original="IMG_1412"><img loading="lazy" src="thumbs/PXL_20261218_152432083.webp" alt="Oranges and Blossoms">acrylic on canvas — c. 2014</a>
+      <a class="thumb" href="PXL_20261218_163223294.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163223294.webp" alt="Yellow Roses">acrylic on canvas — 2020</a>
+      <a class="thumb" href="PXL_20261218_161312813.jpg"><img loading="lazy" src="thumbs/PXL_20261218_161312813.webp" alt="Water Lily">acrylic on canvas — c. 2025</a>
+      <a class="thumb" href="PXL_20261218_161819563.jpg" data-original="IMG_1333"><img loading="lazy" src="thumbs/PXL_20261218_161819563.webp" alt="Pink Flowers at the Window">watercolor on paper — c. 1982</a>
+      <a class="thumb" href="PXL_20261218_162026713.jpg" data-original="IMG_1331"><img loading="lazy" src="thumbs/PXL_20261218_162026713.webp" alt="Rose and Butterfly">watercolor on paper — c. 1983</a>
+      <a class="thumb" href="IMG_1367_13.jpg"><img loading="lazy" src="thumbs/IMG_1367_13.webp" alt="Study of Roses">pencil on paper — c. 1982</a>
+      <a class="thumb" href="PXL_20261218_152003655.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152003655.webp" alt="Lovebirds">acrylic on canvas — c. 2020</a>
+      <a class="thumb" href="PXL_20261218_152059796.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152059796.webp" alt="Tree at Sunset">acrylic on canvas — c. 2020</a>
+      <a class="thumb" href="PXL_20261218_161000325.jpg" data-original="IMG_1343"><img loading="lazy" src="thumbs/PXL_20261218_161000325.webp" alt="Pine at Sunset">acrylic on canvas — c. 1976</a>
+      <a class="thumb" href="PXL_20261218_153703507.jpg" data-original="IMG_1346"><img loading="lazy" src="thumbs/PXL_20261218_153703507.webp" alt="Reeds at Sunset">acrylic on canvas — c. 1976</a>
+      <a class="thumb" href="PXL_20261218_152144453.jpg" data-original="IMG_1335"><img loading="lazy" src="thumbs/PXL_20261218_152144453.webp" alt="A Boat in the Evening Light">acrylic on canvas — 2014</a>
+      <a class="thumb" href="IMG_1336.jpg"><img loading="lazy" src="thumbs/IMG_1336.webp" alt="Geese over Still Water">acrylic on canvas — c. 2014</a>
+      <a class="thumb" href="PXL_20261218_152236303.jpg"><img loading="lazy" src="thumbs/PXL_20261218_152236303.webp" alt="Beside the Herb Gray Parkway">acrylic on canvas — c. 2020</a>
+      <a class="thumb" href="IMG_1338.jpg"><img loading="lazy" src="thumbs/IMG_1338.webp" alt="Snow on the Riverbank">acrylic on canvas — 2014</a>
+      <a class="thumb" href="PXL_20261224_142848260.jpg"><img loading="lazy" src="thumbs/PXL_20261224_142848260.webp" alt="Red Fox in Falling Snow">acrylic on canvas — 2019</a>
+      <a class="thumb" href="PXL_20261218_162520489.jpg" data-original="IMG_1347"><img loading="lazy" src="thumbs/PXL_20261218_162520489.webp" alt="Winter morning">acrylic on canvas — c. 1982</a>
+      <a class="thumb" href="PXL_20261218_154043101.jpg" data-original="IMG_1350"><img loading="lazy" src="thumbs/PXL_20261218_154043101.webp" alt="Sunset in the Snow">acrylic on canvas — c. 1977</a>
+      <a class="thumb" href="PXL_20261218_154308479.jpg" data-original="IMG_1353"><img loading="lazy" src="thumbs/PXL_20261218_154308479.webp" alt="Alberta">acrylic on canvas — c. 1977</a>
+      <a class="thumb" href="PXL_20261218_154429892.jpg" data-original="IMG_1352"><img loading="lazy" src="thumbs/PXL_20261218_154429892.webp" alt="Boats on a Mountain Lake">acrylic on canvas — c. 1970</a>
+      <a class="thumb" href="PXL_20261218_154556476.jpg" data-original="IMG_1361"><img loading="lazy" src="thumbs/PXL_20261218_154556476.webp" alt="Road above the Lake">acrylic on canvas — c. 1970</a>
+      <a class="thumb" href="IMG_1363.jpg"><img loading="lazy" src="thumbs/IMG_1363.webp" alt="Mountain Stream">acrylic on canvas — c. 1977</a>
+      <a class="thumb" href="PXL_20261218_164126689.jpg"><img loading="lazy" src="thumbs/PXL_20261218_164126689.webp" alt="Reflections at Dawn">acrylic on canvas — 1981</a>
+      <a class="thumb" href="IMG_1365.jpg"><img loading="lazy" src="thumbs/IMG_1365.webp" alt="The Falls">acrylic on canvas — c. 1981</a>
+      <a class="thumb" href="PXL_20261218_151834271.jpg"><img loading="lazy" src="thumbs/PXL_20261218_151834271.webp" alt="At the Waterfall in Michigan">acrylic on canvas — 2019</a>
+      <a class="thumb" href="PXL_20261218_163103901.jpg" data-original="IMG_1410"><img loading="lazy" src="thumbs/PXL_20261218_163103901.webp" alt="Sparrow Lake">acrylic on canvas — c. 2005</a>
+      <a class="thumb" href="IMG_1370.jpg"><img loading="lazy" src="thumbs/IMG_1370.webp" alt="Fishing at Night">acrylic on canvas — c. 1981</a>
+      <a class="thumb" href="PXL_20261218_163640608.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163640608.webp" alt="Crescent Moon">acrylic on canvas — 2020</a>
+      <a class="thumb" href="IMG_1367_14.jpg"><img loading="lazy" src="thumbs/IMG_1367_14.webp" alt="Through the Trees">acrylic on paper — c. 1981</a>
+      <a class="thumb" href="PXL_20261218_163426636.jpg" data-original="IMG_1373"><img loading="lazy" src="thumbs/PXL_20261218_163426636.webp" alt="Honeymoon Beach">acrylic on canvas — c. 1981</a>
+      <a class="thumb" href="PXL_20261218_163821697.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163821697.webp" alt="Cliffs and Green Water">acrylic on canvas — c. 1980</a>
+      <a class="thumb" href="IMG_1358.jpg"><img loading="lazy" src="thumbs/IMG_1358.webp" alt="Storm over the Sea">acrylic on canvas — c. 1981</a>
+      <a class="thumb" href="IMG_1362.jpg"><img loading="lazy" src="thumbs/IMG_1362.webp" alt="Lighthouse in the Surf">acrylic on canvas — c. 1981</a>
+      <a class="thumb" href="PXL_20261218_163947203.jpg"><img loading="lazy" src="thumbs/PXL_20261218_163947203.webp" alt="Harbour Houses">acrylic on canvas — c. 1981</a>
+      <a class="thumb" href="IMG_1368.jpg"><img loading="lazy" src="thumbs/IMG_1368.webp" alt="Hilltop at Sunset">acrylic on canvas — c. 1980</a>
+      <a class="thumb" href="IMG_1261.jpg"><img loading="lazy" src="thumbs/IMG_1261.webp" alt="Red Skyline">acrylic on canvas — c. 1980</a>
+      <a class="thumb" href="PXL_20261218_162827066.jpg"><img loading="lazy" src="thumbs/PXL_20261218_162827066.webp" alt="Mdina">acrylic on canvas — c. 2020</a>
+      <a class="thumb" href="PXL_20261218_162935056.jpg"><img loading="lazy" src="thumbs/PXL_20261218_162935056.webp" alt="Holland, Michigan">acrylic on canvas — c. 2019</a>
+      <a class="thumb" href="PXL_20261218_162704298.jpg"><img loading="lazy" src="thumbs/PXL_20261218_162704298.webp" alt="The Nanna">pencil on paper — 2026</a>
+      <a class="thumb" href="PXL_20261218_153225713_04.jpg"><img loading="lazy" src="thumbs/PXL_20261218_153225713_04.webp" alt="Two Swans (mural detail)">acrylic on wall — 2007</a>
+      <a class="thumb" href="PXL_20261218_153225713_19.jpg"><img loading="lazy" src="thumbs/PXL_20261218_153225713_19.webp" alt="Three Swans">acrylic on panel — c. 2007</a>
+      <a class="thumb" href="IMG_1169.jpg"><img loading="lazy" src="thumbs/IMG_1169.webp" alt="The Impending Storm">acrylic on canvas — c. 1981</a>
+      <a class="thumb" href="IMG_1367_11.jpg"><img loading="lazy" src="thumbs/IMG_1367_11.webp" alt="Sailing at Dusk">acrylic on paper — c. 1981</a>
+      <a class="thumb" href="PXL_20261218_160003973.jpg" data-original="IMG_1369"><img loading="lazy" src="thumbs/PXL_20261218_160003973.webp" alt="Sailing Ship at Sunset">acrylic on canvas — c. 1980</a>
+      <a class="thumb" href="PXL_20261218_155400544.jpg" data-original="IMG_1367"><img loading="lazy" src="thumbs/PXL_20261218_155400544.webp" alt="Two Masts">ink on paper — c. 1981</a>
+      <a class="thumb" href="PXL_20261218_155456050.jpg"><img loading="lazy" src="thumbs/PXL_20261218_155456050.webp" alt="Alongside the Pier">ink on paper — c. 1981</a>
+      <a class="thumb" href="PXL_20261218_155550598.jpg"><img loading="lazy" src="thumbs/PXL_20261218_155550598.webp" alt="Under Full Sail">ink on paper — c. 1982</a>
+      <a class="thumb" href="PXL_20261218_155647487.jpg"><img loading="lazy" src="thumbs/PXL_20261218_155647487.webp" alt="Rigging, Bow On">ink on paper — c. 1982</a>
+      <a class="thumb" href="IMG_1367_10.jpg"><img loading="lazy" src="thumbs/IMG_1367_10.webp" alt="Tall Ship in a Swell">ink on paper — c. 1982</a>
+      <a class="thumb" href="IMG_1367_12.jpg"><img loading="lazy" src="thumbs/IMG_1367_12.webp" alt="Over the Stern">ink on paper — c. 1982</a>
+      <a class="thumb" href="IMG_1367_01.jpg"><img loading="lazy" src="thumbs/IMG_1367_01.webp" alt="Figure in Profile">pencil on paper — c. 1982</a>
+      <a class="thumb" href="IMG_1367_03.jpg"><img loading="lazy" src="thumbs/IMG_1367_03.webp" alt="Figure with a Jug">pencil on paper — c. 1982</a>
+      <a class="thumb" href="IMG_1367_05.jpg"><img loading="lazy" src="thumbs/IMG_1367_05.webp" alt="Figure with an Open Book">pencil on paper — c. 1982</a>
+      <a class="thumb" href="IMG_1367_07.jpg"><img loading="lazy" src="thumbs/IMG_1367_07.webp" alt="Standing Figure">pencil on tinted paper — c. 1982</a>
+      <a class="thumb" href="IMG_1367_09.jpg"><img loading="lazy" src="thumbs/IMG_1367_09.webp" alt="Seated Figure">pencil on paper — c. 1982</a>
     </div>
   </div>
 
   <script>
-    const workEl = document.getElementById("work");
+    const stageEl = document.querySelector(".stage");
     const captionEl = document.getElementById("caption");
     const indexEl = document.getElementById("index");
     const gridEl = document.getElementById("grid");
     const toggleEl = document.getElementById("index-toggle");
     let current = 0;
-    let token = 0;
+    let preloading = false;
     let touchX = null;
 
-    indexEl.hidden = true;
     const works = Array.from(gridEl.children, function (link, i) {
       link.addEventListener("click", function (event) {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -307,7 +305,8 @@
       });
       return {
         file: link.getAttribute("href"),
-        title: link.textContent.trim(),
+        description: link.querySelector("img").alt,
+        caption: link.textContent.trim(),
         original: link.dataset.original
       };
     });
@@ -324,41 +323,62 @@
       });
     }
 
-    function paint(i) {
-      const work = works[i];
-      workEl.alt = work.title;
-      captionEl.textContent = work.title;
-      const thumbs = gridEl.children;
-      for (let n = 0; n < thumbs.length; n++) {
-        thumbs[n].classList.toggle("is-current", n === i);
+    // Reuse the same image when a visitor selects a work already being fetched.
+    function load(work, priority) {
+      if (work.image) {
+        if (priority === "high") work.image.fetchPriority = "high";
+        return work.ready;
+      }
+      const image = new Image();
+      image.className = "work";
+      image.alt = work.description;
+      image.fetchPriority = priority;
+      work.image = image;
+      work.ready = new Promise(function (resolve) {
+        image.onload = function () {
+          image.classList.add("is-in");
+          resolve();
+        };
+        image.onerror = function () {
+          work.image = null;
+          resolve();
+        };
+        image.src = work.file;
+      });
+      return work.ready;
+    }
+
+    // Walk halfway around the gallery in each direction, one download at a time.
+    async function preload(start, direction) {
+      for (let step = 1; step <= works.length / 2; step++) {
+        const i = (start + direction * step + works.length) % works.length;
+        if (!works[i].image) await load(works[i], "low");
       }
     }
 
-    function show(i, push) {
+    async function show(i, push) {
       current = (i + works.length) % works.length;
-      paint(current);
+      const work = works[current];
+      const ready = load(work, "high");
+      work.image.id = "work";
+      stageEl.replaceChildren(work.image);
+      captionEl.textContent = work.caption;
+      const thumbs = gridEl.children;
+      for (let n = 0; n < thumbs.length; n++) {
+        thumbs[n].classList.toggle("is-current", n === current);
+      }
       const url = "#" + idOf(current);
       if (push) history.pushState({ i: current }, "", url);
       else history.replaceState({ i: current }, "", url);
-      const ticket = ++token;
-      const next = new Image();
-      next.onload = function () {
-        if (ticket !== token) return;
-        workEl.src = next.src;
-        workEl.classList.add("is-in");
-      };
-      next.onerror = function () {
-        if (ticket !== token) return;
-        workEl.classList.add("is-in");
-      };
-      workEl.classList.remove("is-in");
-      next.src = works[current].file;
-      const ahead = works[(current + 1) % works.length].file;
-      const behind = works[(current - 1 + works.length) % works.length].file;
-      const preload = new Image();
-      preload.src = ahead;
-      const preloadBack = new Image();
-      preloadBack.src = behind;
+
+      await ready;
+      if (work !== works[current]) return;
+      if (!work.image) captionEl.textContent = "Image unavailable";
+      if (!preloading) {
+        preloading = true;
+        preload(current, 1);
+        preload(current, -1);
+      }
     }
 
     function openIndex() {
