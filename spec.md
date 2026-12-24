@@ -1,0 +1,5 @@
+move the 31 main images from the old site into www - the highest res version you got of each.  Build an index.html that's a beautiful way to view those images as like a portfolio page.  Make a new tbag.yml that serves the www directory instead.  Name it "Tony Busuttil".  Take inspiration from https://samanthakeelysmith.com when building but skip the title page where you press enter.  Opening the site should just navigate the user to 1 of the images chosen at random.
+
+that's great except scale each image in CSS so that its fully visible on your screen.  Im viewing on an ultrawide and I only see the top 50%ish of some of these images because they're scaling to fit the width
+
+you fixed it for me... then you broke it.  What was wrong with the first fix?  And get rid of the "14 / 31" counter at the bottom
