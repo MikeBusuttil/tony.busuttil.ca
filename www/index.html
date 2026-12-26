@@ -364,6 +364,7 @@
     let current = 0;
     let preloading = false;
     let touchX = null;
+    let touchY = null;
 
     const works = Array.from(gridEl.children, function (link, i) {
       link.addEventListener("click", function (event) {
@@ -407,7 +408,7 @@
 
     // Reuse the same image when a visitor selects a work already being fetched.
     function load(work, priority) {
-      if (work.image) {
+      if (work.image && !(work.image.complete && work.image.naturalWidth === 0)) {
         if (priority === "high") work.image.fetchPriority = "high";
         return work.ready;
       }
@@ -418,11 +419,11 @@
       work.image = image;
       work.ready = new Promise(function (resolve) {
         image.onload = function () {
-          image.classList.add("is-in");
+          if (work.image === image) image.classList.add("is-in");
           resolve();
         };
         image.onerror = function () {
-          work.image = null;
+          if (work.image === image) work.image = null;
           resolve();
         };
         image.src = work.file;
@@ -519,18 +520,39 @@
     });
 
     document.addEventListener("touchstart", function (event) {
-      if (!indexEl.hidden) return;
-      touchX = event.changedTouches[0].clientX;
+      if (!indexEl.hidden || event.touches.length !== 1 || (window.visualViewport && window.visualViewport.scale > 1.05)) {
+        touchX = null;
+        touchY = null;
+        return;
+      }
+      touchX = event.touches[0].clientX;
+      touchY = event.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function (event) {
+      if (event.touches.length > 1) {
+        touchX = null;
+        touchY = null;
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchcancel", function () {
+      touchX = null;
+      touchY = null;
     }, { passive: true });
 
     document.addEventListener("touchend", function (event) {
-      if (touchX === null || !indexEl.hidden) {
+      if (touchX === null || !indexEl.hidden || event.touches.length > 0) {
         touchX = null;
+        touchY = null;
         return;
       }
-      const dx = event.changedTouches[0].clientX - touchX;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchX;
+      const dy = touch.clientY - touchY;
       touchX = null;
-      if (Math.abs(dx) < 40) return;
+      touchY = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
       show(current + (dx < 0 ? 1 : -1), true);
     }, { passive: true });
 

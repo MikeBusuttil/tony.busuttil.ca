@@ -26,3 +26,7 @@ Anthony Busuttil was born in Rabat, Malta in 1951. After growing up in the Medit
 
 I notice when viewing from a phone that when I click the right side of index that instead of going to the index it will often navigate to the next picture.  Im guessing fixing the z-index of index will fix it but you know better than me.  Not sure if this is also an issue with the left side as well but if it is plz fix there too.
 Also, give me a short and simple Docker or python 1-liner to serve this site on my local network and put it in README.md without relying on any extra file
+
+Patch the issues we found:
+- Silently aborted image loads stay blank forever
+- Pinch-zoom / vertical drags can accidentally navigate on mobile
