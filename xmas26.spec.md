@@ -30,3 +30,5 @@ Also, give me a short and simple Docker or python 1-liner to serve this site on 
 Patch the issues we found:
 - Silently aborted image loads stay blank forever
 - Pinch-zoom / vertical drags can accidentally navigate on mobile
+
+can we prioritize the page you're on during in-flight preload.  Definitely want the page you're on to preload first, followed by the neighbors and thumbnails then in order of proximity to your current page.  And if navigation is changed, stop what you're doing and download + paint this page before continuing with the preload

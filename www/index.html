@@ -287,7 +287,7 @@
 
   <div class="index" id="index" hidden>
     <section class="bio" aria-label="About Tony Busuttil">
-      <img class="bio-photo" src="tony.jpg" alt="Tony Busuttil" width="447" height="694">
+      <img class="bio-photo" loading="lazy" src="tony.jpg" alt="Tony Busuttil" width="447" height="694">
       <p>Anthony Busuttil was born in Rabat, Malta in 1951. After growing up in the Mediterranean, he immigrated to Canada where he married his muse, Cathie. He enjoys being outdoors, especially swimming in warm waters, playing with his grandchildren, and staying active. Tony's paintings have been featured in Windsor art galleries as well as in many relatives' homes and local businesses. Thank you for visiting his site. Please contact <a href="mailto:art@busuttil.ca">art@busuttil.ca</a> with any inquiries.</p>
     </section>
     <div class="grid" id="grid">
@@ -361,8 +361,11 @@
     const indexEl = document.getElementById("index");
     const gridEl = document.getElementById("grid");
     const toggleEl = document.getElementById("index-toggle");
+    const bioPhotoEl = document.querySelector(".bio-photo");
+    const useFetch = location.protocol !== "file:" && typeof fetch === "function" && typeof AbortController === "function";
     let current = 0;
-    let preloading = false;
+    let navToken = 0;
+    let inFlight = null;
     let touchX = null;
     let touchY = null;
 
@@ -377,14 +380,24 @@
       const parts = caption.split(" \u2014 ");
       const medium = parts[0] || "";
       const year = parts[1] || "";
+      const thumbEl = link.querySelector("img");
       return {
         file: link.getAttribute("href"),
-        description: link.querySelector("img").alt,
+        thumb: thumbEl.getAttribute("src"),
+        thumbEl: thumbEl,
+        description: thumbEl.alt,
         caption: caption,
         title: year && medium ? "Tony Busuttil " + year + " \u2014 " + medium : "Tony Busuttil",
-        original: link.dataset.original
+        original: link.dataset.original,
+        image: null,
+        loaded: false,
+        pending: null
       };
     });
+
+    const thumbAssets = (bioPhotoEl ? [{ el: bioPhotoEl, url: bioPhotoEl.getAttribute("src"), loaded: false }] : []).concat(
+      works.map(function (work) { return { el: work.thumbEl, url: work.thumb, loaded: false }; })
+    );
 
     function updateTitle() {
       document.title = indexEl.hidden && works[current] ? works[current].title : "Tony Busuttil";
@@ -406,45 +419,144 @@
       });
     }
 
-    // Reuse the same image when a visitor selects a work already being fetched.
-    function load(work, priority) {
-      if (work.image && !(work.image.complete && work.image.naturalWidth === 0)) {
-        if (priority === "high") work.image.fetchPriority = "high";
-        return work.ready;
-      }
-      const image = new Image();
-      image.className = "work";
-      image.alt = work.description;
-      image.fetchPriority = priority;
-      work.image = image;
-      work.ready = new Promise(function (resolve) {
-        image.onload = function () {
-          if (work.image === image) image.classList.add("is-in");
-          resolve();
-        };
-        image.onerror = function () {
-          if (work.image === image) work.image = null;
-          resolve();
-        };
-        image.src = work.file;
-      });
-      return work.ready;
+    function isReadyImage(image) {
+      return Boolean(image && image.complete && image.naturalWidth > 0);
     }
 
-    // Walk halfway around the gallery in each direction, one download at a time.
-    async function preload(start, direction) {
-      for (let step = 1; step <= works.length / 2; step++) {
-        const i = (start + direction * step + works.length) % works.length;
-        if (!works[i].image) await load(works[i], "low");
+    function nextPaint() {
+      return new Promise(function (resolve) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(resolve);
+        });
+      });
+    }
+
+    function abortInFlight(keepWork) {
+      if (inFlight && inFlight.work !== keepWork) {
+        inFlight.controller.abort();
+        inFlight = null;
+      }
+    }
+
+    function decodeImage(image) {
+      if (typeof image.decode === "function") {
+        return image.decode().catch(function () {
+          if (isReadyImage(image)) return;
+          throw new Error("decode failed");
+        });
+      }
+      return new Promise(function (resolve, reject) {
+        if (isReadyImage(image)) { resolve(); return; }
+        image.onload = resolve;
+        image.onerror = reject;
+      });
+    }
+
+    // Download and decode one painting, abortable if the user navigates elsewhere.
+    function loadWork(work, priority) {
+      if (work.loaded && isReadyImage(work.image)) return Promise.resolve(true);
+      if (work.pending) return work.pending;
+
+      const controller = new AbortController();
+      inFlight = { work: work, controller: controller };
+
+      const task = (async function () {
+        let objectUrl = null;
+        try {
+          const image = new Image();
+          image.className = "work";
+          image.alt = work.description;
+          image.fetchPriority = priority;
+
+          if (useFetch) {
+            const response = await fetch(work.file, { signal: controller.signal, priority: priority });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const blob = await response.blob();
+            if (controller.signal.aborted) return false;
+            objectUrl = URL.createObjectURL(blob);
+            image.src = objectUrl;
+          } else {
+            image.src = work.file;
+          }
+
+          await decodeImage(image);
+          image.classList.add("is-in");
+          work.image = image;
+          work.loaded = true;
+          return true;
+        } catch (err) {
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          return false;
+        } finally {
+          if (work.pending === task) work.pending = null;
+          if (inFlight && inFlight.controller === controller) inFlight = null;
+        }
+      })();
+
+      work.pending = task;
+      return task;
+    }
+
+    async function preloadThumb(asset) {
+      if (asset.loaded || isReadyImage(asset.el)) {
+        asset.loaded = true;
+        return;
+      }
+      if (!useFetch) return;
+      const controller = new AbortController();
+      inFlight = { work: null, controller: controller };
+      let objectUrl = null;
+      try {
+        const response = await fetch(asset.url, { signal: controller.signal, priority: "low" });
+        if (!response.ok) return;
+        const blob = await response.blob();
+        if (controller.signal.aborted) return;
+        objectUrl = URL.createObjectURL(blob);
+        asset.el.loading = "eager";
+        asset.el.src = objectUrl;
+        asset.loaded = true;
+      } catch (err) {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+      } finally {
+        if (inFlight && inFlight.controller === controller) inFlight = null;
+      }
+    }
+
+    // Priority order after current painting paints: neighbors (+1, -1), thumbnails, then outward by proximity.
+    async function runPreload(anchor, token) {
+      const n = works.length;
+      const maxStep = Math.floor(n / 2);
+
+      if (n > 1) {
+        const nextIdx = (anchor + 1) % n;
+        const prevIdx = (anchor - 1 + n) % n;
+        if (token !== navToken) return;
+        await loadWork(works[nextIdx], "low");
+        if (token !== navToken) return;
+        if (prevIdx !== nextIdx) await loadWork(works[prevIdx], "low");
+      }
+
+      for (let t = 0; t < thumbAssets.length; t++) {
+        if (token !== navToken) return;
+        await preloadThumb(thumbAssets[t]);
+      }
+
+      for (let step = 2; step <= maxStep; step++) {
+        if (token !== navToken) return;
+        const nextIdx = (anchor + step) % n;
+        await loadWork(works[nextIdx], "low");
+        if (token !== navToken) return;
+        const prevIdx = (anchor - step + n) % n;
+        if (prevIdx !== nextIdx) await loadWork(works[prevIdx], "low");
       }
     }
 
     async function show(i, push) {
+      const token = ++navToken;
       current = (i + works.length) % works.length;
       const work = works[current];
-      const ready = load(work, "high");
-      work.image.id = "work";
-      stageEl.replaceChildren(work.image);
+      abortInFlight(work);
+
       captionEl.textContent = work.caption;
       const thumbs = gridEl.children;
       for (let n = 0; n < thumbs.length; n++) {
@@ -455,17 +567,29 @@
       else history.replaceState({ i: current }, "", url);
       updateTitle();
 
-      await ready;
-      if (work !== works[current]) return;
-      if (!work.image) captionEl.textContent = "Image unavailable";
-      if (!preloading) {
-        preloading = true;
-        preload(current, 1);
-        preload(current, -1);
+      if (work.loaded && isReadyImage(work.image)) {
+        work.image.id = "work";
+        stageEl.replaceChildren(work.image);
+      } else {
+        stageEl.replaceChildren();
+        const ok = await loadWork(work, "high");
+        if (token !== navToken) return;
+        if (!ok) {
+          captionEl.textContent = "Image unavailable";
+          return;
+        }
+        work.image.id = "work";
+        stageEl.replaceChildren(work.image);
       }
+
+      await nextPaint();
+      if (token !== navToken) return;
+      runPreload(current, token);
     }
 
     function openIndex(push) {
+      ++navToken;
+      abortInFlight(null);
       indexEl.hidden = false;
       toggleEl.textContent = "Close";
       toggleEl.setAttribute("aria-expanded", "true");
@@ -481,11 +605,15 @@
       toggleEl.textContent = "Index";
       toggleEl.setAttribute("aria-expanded", "false");
       if (push) {
-        if (!stageEl.firstChild) {
+        if (!stageEl.firstChild || !works[current].loaded) {
           show(current, true);
           return;
         }
         history.pushState({ i: current }, "", "#" + idOf(current));
+        const token = ++navToken;
+        updateTitle();
+        runPreload(current, token);
+        return;
       }
       updateTitle();
     }
