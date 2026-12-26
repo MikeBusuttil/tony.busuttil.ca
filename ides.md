@@ -1,0 +1,4 @@
+- gather titles & descriptions for each
+- gather measurements for each
+- organize by genre
+- do better thumbnailing (similar to how Keep leaves no gaps)

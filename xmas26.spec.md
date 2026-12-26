@@ -23,3 +23,6 @@ tony.busuttil.ca#index should be the index page's address
 
 bio with photo underneath the site title on the index page (without disrupting the current layout):
 Anthony Busuttil was born in Rabat, Malta in 1951. After growing up in the Mediterranean, he immigrated to Canada where he married his muse, Cathie. He enjoys being outdoors, especially swimming in warm waters, playing with his grandchildren, and staying active. Tony's paintings have been featured in Windsor art galleries as well as in many relatives' homes and local businesses. Thank you for visiting his site. Please contact art@busuttil.ca with any inquiries.
+
+I notice when viewing from a phone that when I click the right side of index that instead of going to the index it will often navigate to the next picture.  Im guessing fixing the z-index of index will fix it but you know better than me.  Not sure if this is also an issue with the left side as well but if it is plz fix there too.
+Also, give me a short and simple Docker or python 1-liner to serve this site on my local network and put it in README.md without relying on any extra file
