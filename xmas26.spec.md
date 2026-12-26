@@ -32,3 +32,5 @@ Patch the issues we found:
 - Pinch-zoom / vertical drags can accidentally navigate on mobile
 
 can we prioritize the page you're on during in-flight preload.  Definitely want the page you're on to preload first, followed by the neighbors and thumbnails then in order of proximity to your current page.  And if navigation is changed, stop what you're doing and download + paint this page before continuing with the preload
+
+1 more thing I noticed the <,> navigators almost always hover overtop of the pieces on mobile.  When the image takes up the full width of the page, can we show the navigators below the image instead of overtop?  I like how the whole right/left column can be used to navigate though, just dont want the art to ever be obstructed

@@ -244,14 +244,16 @@
       .wordmark, .index-toggle { padding: 1.45rem 0.9rem; letter-spacing: 0.18em; font-size: 0.68rem; }
       .stage { padding: 4.2rem 0.6rem 4rem; }
       .edge { width: 46px; }
-      .edge.prev::before { left: 0.7rem; }
-      .edge.next::before { right: 0.7rem; }
+      .edge::before { top: auto; bottom: 1.55rem; }
+      .edge.prev::before { left: 1.15rem; transform: translateY(50%) rotate(-135deg); }
+      .edge.next::before { right: 1.15rem; transform: translateY(50%) rotate(45deg); }
       .bio { gap: 1rem; margin-bottom: 1.6rem; padding-bottom: 1.4rem; }
       .bio-photo { width: 84px; }
       .bio p { font-size: 0.84rem; line-height: 1.58; }
       .grid { grid-template-columns: repeat(2, 1fr); gap: 1rem 0.6rem; }
       .thumb img { height: 150px; }
       .bar { padding: 1.05rem 0.9rem; }
+      .bar.bottom { padding: 1.05rem 2.75rem; }
     }
 
     @media (max-width: 460px) {
